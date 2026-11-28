@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teknik Menyusun Resensi Karya Fiksi — Bahasa Indonesia Kelas VIII | SMP Darul Falah</title>
+
+  <!-- Google Fonts: Host Grotesk (Display) & Instrument Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@500;600;700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Host Grotesk"', 'sans-serif'],
+            sans: ['"Instrument Sans"', 'sans-serif'],
+          },
+          colors: {
+            ground: '#ffffff',
+            surface: '#f7f6f6',
+            ink: '#201f20',
+            secondary: '#494949',
+            muted: '#606060',
+            inverse: '#141314',
+            inversetext: '#fcfcfd',
+            accent: '#0e7490',
+            action: '#111316',
+            hairline: '#e0e0df',
+          },
+          maxWidth: {
+            container: '1280px',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Sharp Swiss/Editorial Grid System: 0px corners */
+    *, *::before, *::after {
+      border-radius: 0px !important;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #201f20;
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Host Grotesk', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    :focus-visible {
+      outline: 2px solid #0e7490;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="bg-ground text-ink min-h-screen flex flex-col selection:bg-accent selection:text-inversetext">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR (5 MENU: BERANDA, MATERI, RANGKUMAN, GLOSARIUM, DP) -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-ground border-b border-hairline">
+    <div class="max-w-container mx-auto px-4 sm:px-6 border-x border-hairline">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- Brand / Mata Pelajaran -->
+        <button type="button" onclick="switchView('beranda')" class="flex items-center gap-3 text-left group">
+          <img
+            src="https://lh3.googleusercontent.com/d/1n-psMnzdHqIuVI4D07OgooYwqqj9MuAe"
+            data-fallback="https://drive.google.com/uc?export=view&id=1n-psMnzdHqIuVI4D07OgooYwqqj9MuAe"
+            onerror="handleDriveImageError(this)"
+            alt="Ikon Modul Bahasa Indonesia"
+            class="w-7 h-7 object-cover border border-hairline shrink-0"
+          />
+          <span class="font-display font-semibold text-sm sm:text-base uppercase tracking-tight text-ink">
+            Bahasa Indonesia <span class="text-accent">•</span> Kelas VIII
+          </span>
+        </button>
+
+        <!-- Desktop 5 Navigation Links -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Navigasi Utama">
+          <button type="button" data-nav="beranda" onclick="switchView('beranda')" class="nav-btn px-4 py-2.5 text-sm font-medium transition-colors bg-action text-inversetext">
+            Beranda
+          </button>
+          <button type="button" data-nav="materi" onclick="switchView('materi')" class="nav-btn px-4 py-2.5 text-sm font-medium transition-colors text-secondary hover:text-ink hover:bg-surface">
+            Materi
+          </button>
+          <button type="button" data-nav="rangkuman" onclick="switchView('rangkuman')" class="nav-btn px-4 py-2.5 text-sm font-medium transition-colors text-secondary hover:text-ink hover:bg-surface">
+            Rangkuman
+          </button>
+          <button type="button" data-nav="glosarium" onclick="switchView('glosarium')" class="nav-btn px-4 py-2.5 text-sm font-medium transition-colors text-secondary hover:text-ink hover:bg-surface">
+            Glosarium
+          </button>
+          <button type="button" data-nav="pustaka" onclick="switchView('pustaka')" class="nav-btn px-4 py-2.5 text-sm font-medium transition-colors text-secondary hover:text-ink hover:bg-surface">
+            Daftar Pustaka
+          </button>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden p-2.5 border border-hairline text-ink hover:bg-surface">
+          <span class="sr-only">Buka Menu</span>
+          <svg id="icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="square" d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="square" d="M6 6l12 12M6 18L18 6" />
+          </svg>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden md:hidden bg-ground border-t border-hairline">
+      <div class="max-w-container mx-auto px-4 border-x border-hairline py-3 flex flex-col divide-y divide-hairline">
+        <button type="button" data-nav="beranda" onclick="switchView('beranda')" class="nav-btn text-left py-3 px-2 text-sm font-medium bg-surface text-ink">Beranda</button>
+        <button type="button" data-nav="materi" onclick="switchView('materi')" class="nav-btn text-left py-3 px-2 text-sm font-medium text-secondary">Materi</button>
+        <button type="button" data-nav="rangkuman" onclick="switchView('rangkuman')" class="nav-btn text-left py-3 px-2 text-sm font-medium text-secondary">Rangkuman</button>
+        <button type="button" data-nav="glosarium" onclick="switchView('glosarium')" class="nav-btn text-left py-3 px-2 text-sm font-medium text-secondary">Glosarium</button>
+        <button type="button" data-nav="pustaka" onclick="switchView('pustaka')" class="nav-btn text-left py-3 px-2 text-sm font-medium text-secondary">Daftar Pustaka</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT AREA (SINGLE-VIEW CANVAS SWITCHER)                       -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 flex flex-col">
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: BERANDA (HANYA JUDUL MATERI, SEKOLAH, PELAJARAN & TUJUAN)   -->
+    <!-- =================================================================== -->
+    <section id="view-beranda" class="view-section flex-1 flex flex-col">
+      <div class="max-w-container w-full mx-auto px-4 sm:px-6 border-x border-hairline flex-1 py-10 sm:py-16 flex items-center">
+        
+        <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- Foto Karakter Guru di Sisi Kiri -->
+          <div class="lg:col-span-4 border border-ink bg-surface">
+            <div class="bg-ground border-b border-hairline overflow-hidden">
+              <img
+                src="https://lh3.googleusercontent.com/d/1C7_P4Ts6fLEpKVbAPlY5VAGx-IG12TdI"
+                data-fallback="https://drive.google.com/uc?export=view&id=1C7_P4Ts6fLEpKVbAPlY5VAGx-IG12TdI"
+                onerror="handleDriveImageError(this)"
+                alt="Karakter Guru Rizky Syawalizt Elham"
+                class="w-full h-auto max-h-[420px] object-cover object-top block"
+              />
+            </div>
+            <div class="p-4 border-t border-hairline bg-surface">
+              <div class="text-[11px] font-semibold uppercase tracking-widest text-accent">Pengajar</div>
+              <div class="font-display font-semibold text-base text-ink mt-0.5">Rizky Syawalizt Elham</div>
+            </div>
+          </div>
+
+          <!-- Konten Utama Beranda di Sisi Kanan -->
+          <div class="lg:col-span-8">
+            <!-- Mata Pelajaran & Kelas -->
+            <div class="inline-block border border-accent bg-surface px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest text-accent mb-5">
+              Bahasa Indonesia • Kelas VIII • Semester 2 (Topik 3)
+            </div>
+
+            <!-- Judul Materi Utama -->
+            <h1 class="font-display font-medium text-4xl sm:text-5xl lg:text-[64px] leading-[1.06] text-ink mb-6">
+              Teknik Menyusun Resensi Karya Fiksi
+            </h1>
+
+            <!-- Identitas Mata Pelajaran & Alokasi Waktu -->
+            <div class="border-y border-hairline py-4 mb-8 flex flex-wrap gap-x-8 gap-y-2 text-sm sm:text-base text-secondary">
+              <div><strong class="text-ink">Mata Pelajaran:</strong> Bahasa Indonesia</div>
+              <div><strong class="text-ink">Alokasi Waktu:</strong> 2 Pertemuan (2 JP = 80 menit/pertemuan)</div>
+            </div>
+
+            <!-- Tujuan Pembelajaran (5 Poin) -->
+            <div class="border border-hairline bg-ground mb-8">
+              <div class="bg-surface px-5 sm:px-6 py-3.5 border-b border-hairline flex items-center justify-between">
+                <h2 class="font-display font-semibold text-sm uppercase tracking-widest text-ink">
+                  Tujuan Pembelajaran
+                </h2>
+                <span class="text-xs text-muted">5 Capaian Kompetensi</span>
+              </div>
+              <ol class="divide-y divide-hairline">
+                <li class="p-4 sm:px-6 flex items-start gap-4">
+                  <span class="font-display font-semibold text-sm text-accent pt-0.5">01</span>
+                  <span class="text-ink">Mengidentifikasi unsur intrinsik dan ekstrinsik karya fiksi dengan tepat.</span>
+                </li>
+                <li class="p-4 sm:px-6 flex items-start gap-4">
+                  <span class="font-display font-semibold text-sm text-accent pt-0.5">02</span>
+                  <span class="text-ink">Menganalisis denotasi dan konotasi dalam kutipan karya fiksi.</span>
+                </li>
+                <li class="p-4 sm:px-6 flex items-start gap-4">
+                  <span class="font-display font-semibold text-sm text-accent pt-0.5">03</span>
+                  <span class="text-ink">Merumuskan kelebihan dan kekurangan karya fiksi secara objektif dan santun.</span>
+                </li>
+                <li class="p-4 sm:px-6 flex items-start gap-4">
+                  <span class="font-display font-semibold text-sm text-accent pt-0.5">04</span>
+                  <span class="text-ink">Menyusun resensi karya fiksi secara runtut dengan bahasa komunikatif.</span>
+                </li>
+                <li class="p-4 sm:px-6 flex items-start gap-4">
+                  <span class="font-display font-semibold text-sm text-accent pt-0.5">05</span>
+                  <span class="text-ink">Menyampaikan ulasan karya fiksi secara lisan dengan percaya diri.</span>
+                </li>
+              </ol>
+            </div>
+
+            <!-- Tombol Aksi Sederhana ke Materi -->
+            <div>
+              <button type="button" onclick="switchView('materi')" class="inline-flex items-center justify-center bg-action text-inversetext hover:bg-accent transition-colors px-7 py-4 text-sm sm:text-base font-medium">
+                Mulai Pelajari Materi →
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: MATERI (6 TOMBOL NAVIGASI DI CANVAS -> TAMPILKAN ISI MATERI) -->
+    <!-- =================================================================== -->
+    <section id="view-materi" class="view-section hidden flex-1 flex flex-col">
+      <div class="max-w-container w-full mx-auto px-4 sm:px-6 border-x border-hairline flex-1 py-10 sm:py-14">
+        
+        <!-- Header Bagian Materi -->
+        <div class="mb-8">
+          <div class="text-xs font-semibold uppercase tracking-widest text-accent mb-2">MODUL PEMBELAJARAN</div>
+          <h1 class="font-display font-medium text-3xl sm:text-4xl text-ink">Materi Ajar Resensi Karya Fiksi</h1>
+          <p class="text-sm sm:text-base text-secondary mt-1">Pilih salah satu dari 6 tombol materi di bawah ini untuk menampilkan isi pembelajarannya.</p>
+        </div>
+
+        <!-- 6 TOMBOL NAVIGASI MATERI DI DALAM CANVAS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 mb-8" role="tablist" aria-label="Pilih Sub-Materi">
+          <button type="button" data-materi="mat-a" onclick="selectMateri('mat-a')" class="materi-nav-btn text-left p-4 border border-ink bg-action text-inversetext transition-colors">
+            <span class="block text-[11px] uppercase tracking-widest opacity-80">Bagian A</span>
+            <span class="font-display font-medium text-base">Pengetahuan Faktual</span>
+          </button>
+          <button type="button" data-materi="mat-b" onclick="selectMateri('mat-b')" class="materi-nav-btn text-left p-4 border border-hairline bg-surface text-ink hover:border-ink transition-colors">
+            <span class="block text-[11px] uppercase tracking-widest text-accent">Bagian B</span>
+            <span class="font-display font-medium text-base">Pengetahuan Konseptual</span>
+          </button>
+          <button type="button" data-materi="mat-c" onclick="selectMateri('mat-c')" class="materi-nav-btn text-left p-4 border border-hairline bg-surface text-ink hover:border-ink transition-colors">
+            <span class="block text-[11px] uppercase tracking-widest text-accent">Bagian C</span>
+            <span class="font-display font-medium text-base">Pengetahuan Prosedural</span>
+          </button>
+          <button type="button" data-materi="mat-d" onclick="selectMateri('mat-d')" class="materi-nav-btn text-left p-4 border border-hairline bg-surface text-ink hover:border-ink transition-colors">
+            <span class="block text-[11px] uppercase tracking-widest text-accent">Bagian D</span>
+            <span class="font-display font-medium text-base">Pengetahuan Metakognitif</span>
+          </button>
+          <button type="button" data-materi="mat-e" onclick="selectMateri('mat-e')" class="materi-nav-btn text-left p-4 border border-hairline bg-surface text-ink hover:border-ink transition-colors">
+            <span class="block text-[11px] uppercase tracking-widest text-accent">Bagian E</span>
+            <span class="font-display font-medium text-base">Pedoman Penilaian</span>
+          </button>
+          <button type="button" data-materi="mat-f" onclick="selectMateri('mat-f')" class="materi-nav-btn text-left p-4 border border-hairline bg-surface text-ink hover:border-ink transition-colors">
+            <span class="block text-[11px] uppercase tracking-widest text-accent">Bagian F</span>
+            <span class="font-display font-medium text-base">Remedial, Pengayaan & Latihan</span>
+          </button>
+        </div>
+
+        <!-- CANVAS ISI MATERI YANG AKTIF -->
+        <div class="border border-ink bg-ground p-6 sm:p-10">
+
+          <!-- ============================================================= -->
+          <!-- KONTEN MATERI A: PENGETAHUAN FAKTUAL                          -->
+          <!-- ============================================================= -->
+          <div id="mat-a" class="materi-content space-y-10">
+            <div class="border-b border-hairline pb-5">
+              <span class="text-xs font-semibold uppercase tracking-widest text-accent">BAGIAN A</span>
+              <h2 class="font-display font-medium text-2xl sm:text-3xl text-ink mt-1">Pengetahuan Faktual</h2>
+            </div>
+
+            <!-- A.1 Istilah Dasar -->
+            <div>
+              <h3 class="font-display font-medium text-xl text-ink mb-3">1. Istilah Dasar yang Perlu Dikenal</h3>
+              <div class="overflow-x-auto border border-hairline">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-surface border-b border-hairline text-xs uppercase tracking-wider text-muted">
+                      <th class="p-3.5 border-r border-hairline w-1/4">Istilah</th>
+                      <th class="p-3.5">Pengertian</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-hairline">
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Resensi</td>
+                      <td class="p-3.5 text-secondary">Ulasan atau penilaian terhadap suatu karya, misalnya buku, film, musik, atau karya seni lain. Pada karya fiksi, resensi memberi gambaran isi serta kelebihan dan kekurangan karya.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Peresensi</td>
+                      <td class="p-3.5 text-secondary">Orang yang menulis resensi.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Sinopsis</td>
+                      <td class="p-3.5 text-secondary">Ringkasan isi cerita yang ditulis dengan bahasa sendiri tanpa membocorkan akhir cerita.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Unsur intrinsik</td>
+                      <td class="p-3.5 text-secondary">Unsur pembangun karya dari dalam: tema, tokoh dan penokohan, latar, alur, sudut pandang, gaya bahasa, dan amanat.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Unsur ekstrinsik</td>
+                      <td class="p-3.5 text-secondary">Unsur dari luar karya yang memengaruhinya, seperti latar belakang penulis, kondisi sosial-budaya, dan nilai-nilai yang terkandung.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Denotasi</td>
+                      <td class="p-3.5 text-secondary">Makna sebenarnya sesuai kamus.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Konotasi</td>
+                      <td class="p-3.5 text-secondary">Makna tambahan atau kiasan yang muncul dari perasaan dan pengalaman. Contoh: dompet dan sepatu dalam judul novel melambangkan pengorbanan orang tua.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Fakta dan opini</td>
+                      <td class="p-3.5 text-secondary">Fakta dapat dibuktikan kebenarannya (misalnya identitas buku). Opini adalah pendapat pribadi yang perlu didukung alasan.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- A.2 Unsur Intrinsik -->
+            <div>
+              <h3 class="font-display font-medium text-xl text-ink mb-3">2. Unsur Intrinsik Karya Fiksi</h3>
+              <div class="overflow-x-auto border border-hairline">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-surface border-b border-hairline text-xs uppercase tracking-wider text-muted">
+                      <th class="p-3.5 border-r border-hairline w-1/4">Unsur</th>
+                      <th class="p-3.5 border-r border-hairline w-2/5">Penjelasan</th>
+                      <th class="p-3.5">Pertanyaan Pemandu Saat Membaca</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-hairline">
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Tema</td>
+                      <td class="p-3.5 text-secondary border-r border-hairline">Gagasan pokok yang mendasari cerita.</td>
+                      <td class="p-3.5 text-accent font-medium">Cerita ini pada dasarnya membicarakan apa?</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Tokoh dan penokohan</td>
+                      <td class="p-3.5 text-secondary border-r border-hairline">Pelaku cerita dan cara pengarang menggambarkan sifatnya.</td>
+                      <td class="p-3.5 text-accent font-medium">Siapa tokoh utamanya? Sifat apa yang tampak dari tindakannya?</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Alur</td>
+                      <td class="p-3.5 text-secondary border-r border-hairline">Rangkaian peristiwa: maju, mundur, atau campuran.</td>
+                      <td class="p-3.5 text-accent font-medium">Peristiwa apa saja yang terjadi, dan bagaimana urutannya?</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Latar</td>
+                      <td class="p-3.5 text-secondary border-r border-hairline">Tempat, waktu, dan suasana cerita.</td>
+                      <td class="p-3.5 text-accent font-medium">Di mana, kapan, dan bagaimana suasananya?</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Sudut pandang</td>
+                      <td class="p-3.5 text-secondary border-r border-hairline">Posisi pengarang menceritakan kisah (orang pertama atau ketiga).</td>
+                      <td class="p-3.5 text-accent font-medium">Siapa yang bercerita: “aku” atau “dia”?</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Gaya bahasa</td>
+                      <td class="p-3.5 text-secondary border-r border-hairline">Pilihan kata dan majas yang digunakan pengarang.</td>
+                      <td class="p-3.5 text-accent font-medium">Kata atau ungkapan apa yang menonjol dan berkesan?</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Amanat</td>
+                      <td class="p-3.5 text-secondary border-r border-hairline">Pesan yang ingin disampaikan kepada pembaca.</td>
+                      <td class="p-3.5 text-accent font-medium">Pelajaran apa yang dapat saya petik?</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- A.3 Unsur Ekstrinsik -->
+            <div class="border border-hairline bg-surface p-6">
+              <h3 class="font-display font-medium text-xl text-ink mb-2">3. Unsur Ekstrinsik Karya Fiksi</h3>
+              <p class="text-sm sm:text-base text-secondary leading-relaxed">
+                Unsur ekstrinsik adalah hal-hal di luar teks yang ikut membentuk cerita. Unsur ini meliputi <strong>latar belakang penulis</strong> (pengalaman hidup, pandangan, dan tujuan menulis), <strong>kondisi sosial-budaya masyarakat</strong> saat karya ditulis, serta <strong>nilai-nilai dalam cerita</strong>, misalnya nilai moral, sosial, pendidikan, dan budaya. Pada novel <em>Dompet Ayah Sepatu Ibu</em>, nilai pengorbanan orang tua dan pentingnya pendidikan di tengah keterbatasan ekonomi merupakan nilai yang dapat dikaitkan dengan kehidupan nyata.
+              </p>
+            </div>
+
+            <!-- A.4 Bagian-bagian Resensi -->
+            <div>
+              <h3 class="font-display font-medium text-xl text-ink mb-3">4. Bagian-Bagian Resensi Karya Fiksi</h3>
+              <p class="text-sm text-secondary mb-3">Resensi karya fiksi terdiri atas bagian-bagian berikut, disusun berurutan:</p>
+              <div class="overflow-x-auto border border-hairline">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-surface border-b border-hairline text-xs uppercase tracking-wider text-muted">
+                      <th class="p-3.5 border-r border-hairline w-14 text-center">No.</th>
+                      <th class="p-3.5 border-r border-hairline w-1/3">Bagian</th>
+                      <th class="p-3.5">Isi</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-hairline">
+                    <tr>
+                      <td class="p-3.5 text-center font-semibold text-accent border-r border-hairline">1</td>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Judul resensi</td>
+                      <td class="p-3.5 text-secondary">Menarik, singkat, dan mencerminkan penilaian terhadap buku.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 text-center font-semibold text-accent border-r border-hairline">2</td>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Identitas buku</td>
+                      <td class="p-3.5 text-secondary">Judul, penulis, penerbit, tahun terbit, dan tebal buku (jumlah halaman).</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 text-center font-semibold text-accent border-r border-hairline">3</td>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Pembuka (orientasi)</td>
+                      <td class="p-3.5 text-secondary">Gambaran umum tentang buku atau penulisnya.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 text-center font-semibold text-accent border-r border-hairline">4</td>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Sinopsis</td>
+                      <td class="p-3.5 text-secondary">Ringkasan cerita tanpa membocorkan akhir.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 text-center font-semibold text-accent border-r border-hairline">5</td>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Ulasan unsur intrinsik dan ekstrinsik</td>
+                      <td class="p-3.5 text-secondary">Tema, tokoh, alur, latar, sudut pandang, gaya bahasa, amanat, serta unsur ekstrinsik.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 text-center font-semibold text-accent border-r border-hairline">6</td>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Kelebihan dan kekurangan (evaluasi)</td>
+                      <td class="p-3.5 text-secondary">Penilaian disertai alasan dan bukti dari cerita.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 text-center font-semibold text-accent border-r border-hairline">7</td>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Penutup (rekomendasi)</td>
+                      <td class="p-3.5 text-secondary">Kesimpulan dan saran: buku cocok untuk siapa.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- A.5 Contoh Resensi: Novel Dompet Ayah Sepatu Ibu -->
+            <div class="border border-ink bg-surface p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-4 mb-5">
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-widest text-accent">5. CONTOH RESENSI (RINGKAS)</span>
+                  <h3 class="font-display font-medium text-xl text-ink mt-0.5">Novel: Dompet Ayah Sepatu Ibu</h3>
+                </div>
+                <span class="text-xs text-muted">Karya J.S. Khairen • Penerbit Grasindo</span>
+              </div>
+
+              <div class="space-y-3 text-sm sm:text-base text-ink">
+                <p><strong>Identitas buku:</strong> Judul <em>Dompet Ayah Sepatu Ibu</em>; penulis J.S. Khairen; penerbit Grasindo (Gramedia Widiasarana Indonesia); tahun terbit dan tebal buku dicek pada buku.</p>
+                <p><strong>Sinopsis:</strong> Novel ini mengisahkan perjuangan Zenna dan Asrul meningkatkan kondisi ekonomi keluarga. Keluarga kecil di pedalaman itu bertahan di tengah keterbatasan, sementara orang tua terus berusaha agar anak-anaknya bersekolah dan punya masa depan lebih baik.</p>
+                <p><strong>Tema:</strong> Perjuangan dan pengorbanan orang tua demi pendidikan anak di tengah kemiskinan.</p>
+                <p><strong>Amanat:</strong> Kerja keras dan ketekunan perlu dihargai; anak sebaiknya menghargai pengorbanan orang tua yang sering tidak terlihat.</p>
+                <p><strong>Kelebihan:</strong> Judulnya bermakna kuat karena dompet dan sepatu melambangkan pengorbanan sehari-hari orang tua, dan isinya dekat dengan kehidupan banyak keluarga.</p>
+                <p><strong>Penilaian:</strong> Novel ini layak dibaca karena mengingatkan kita menghargai perjuangan orang tua, cocok untuk remaja dan keluarga.</p>
+              <!-- Foto Keterangan Gambar 1 di Bawah Contoh Resensi Ringkas (Dipangkas Bagian Bawahnya) -->
+              <figure class="mt-6 pt-5 border-t border-hairline bg-ground p-4 border">
+                <div class="w-full max-w-md mx-auto h-72 sm:h-80 overflow-hidden border border-hairline bg-surface">
+                  <img
+                    src="https://lh3.googleusercontent.com/d/1f4KDa_OwgUXB-QkzGJ5Zdc0CTRvRjRE-"
+                    data-fallback="https://drive.google.com/uc?export=view&id=1f4KDa_OwgUXB-QkzGJ5Zdc0CTRvRjRE-"
+                    onerror="handleDriveImageError(this)"
+                    alt="Gambar 1. Novel Dompet Ayah Sepatu Ibu"
+                    class="w-full h-[126%] object-cover object-top block select-none"
+                  />
+                </div>
+                <figcaption class="mt-3 text-xs sm:text-sm text-secondary text-center">
+                  <strong class="text-ink">Gambar 1. Novel Dompet Ayah Sepatu Ibu</strong><br />
+                  Sumber: <a href="https://www.gramedia.com/blog/review-buku-dompet-ayah-sepatu-ibu/" target="_blank" rel="noopener noreferrer" class="text-accent underline break-all">https://www.gramedia.com/blog/review-buku-dompet-ayah-sepatu-ibu/</a>
+                </figcaption>
+              </figure>
+
+              <div class="mt-5 pt-4 border-t border-hairline text-xs sm:text-sm text-secondary">
+                <strong>Catatan:</strong> Bagian <em>kekurangan, tokoh, latar, alur, sudut pandang,</em> dan <em>gaya bahasa</em> dilengkapi siswa sendiri berdasarkan hasil membaca novel.
+              </div>
+            </div>
+
+            <!-- Navigation Footer Inside Canvas -->
+            <div class="pt-4 border-t border-hairline flex justify-end">
+              <button type="button" onclick="selectMateri('mat-b')" class="px-5 py-2.5 bg-action text-inversetext text-sm font-medium hover:bg-accent transition-colors">
+                Lanjut ke B. Pengetahuan Konseptual →
+              </button>
+            </div>
+          </div>
+
+          <!-- ============================================================= -->
+          <!-- KONTEN MATERI B: PENGETAHUAN KONSEPTUAL                       -->
+          <!-- ============================================================= -->
+          <div id="mat-b" class="materi-content hidden space-y-10">
+            <div class="border-b border-hairline pb-5">
+              <span class="text-xs font-semibold uppercase tracking-widest text-accent">BAGIAN B</span>
+              <h2 class="font-display font-medium text-2xl sm:text-3xl text-ink mt-1">Pengetahuan Konseptual</h2>
+            </div>
+
+            <!-- B.1, B.2, B.3 -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div class="border border-hairline p-5 bg-surface">
+                <h3 class="font-display font-medium text-lg text-ink mb-2">1. Pengertian Resensi</h3>
+                <p class="text-sm text-secondary leading-relaxed">
+                  Resensi adalah ulasan atau penilaian terhadap suatu karya, baik itu buku, film, musik, atau karya seni lainnya (Ainie & Pratiwi, 2024). Dalam konteks karya fiksi, resensi bertujuan memberikan gambaran lengkap kepada pembaca tentang isi, kelebihan, dan kekurangan karya tersebut (Pohan, 2025) agar pembaca dapat memutuskan kelayakan bacaan.
+                </p>
+              </div>
+              <div class="border border-hairline p-5 bg-surface">
+                <h3 class="font-display font-medium text-lg text-ink mb-2">2. Tujuan dan Manfaat Resensi</h3>
+                <ul class="text-sm text-secondary space-y-1.5 list-disc pl-4">
+                  <li>Membantu pembaca memilih karya fiksi yang sesuai dengan minat.</li>
+                  <li>Memberikan masukan konstruktif bagi penulis untuk perbaikan karya.</li>
+                  <li>Mengembangkan kemampuan berpikir kritis dan analitis bagi peresensi.</li>
+                  <li>Menjadi sarana promosi yang efektif untuk karya-karya bermutu.</li>
+                </ul>
+              </div>
+              <div class="border border-hairline p-5 bg-surface">
+                <h3 class="font-display font-medium text-lg text-ink mb-2">3. Struktur Resensi Karya Fiksi</h3>
+                <p class="text-sm text-secondary leading-relaxed">
+                  Dimulai dengan judul resensi yang menarik, identitas buku, bagian pembuka (pengenalan umum), inti resensi (sinopsis singkat, ulasan unsur intrinsik dan ekstrinsik), penilaian kelebihan dan kekurangan buku, serta diakhiri rekomendasi untuk pembaca (Ainie & Pratiwi, 2024; Nurgiyantoro, 2013).
+                </p>
+              </div>
+            </div>
+
+            <!-- B.4 Hubungan Antarkonsep -->
+            <div>
+              <h3 class="font-display font-medium text-xl text-ink mb-3">4. Hubungan Antarkonsep dalam Resensi</h3>
+              <div class="overflow-x-auto border border-hairline">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-surface border-b border-hairline text-xs uppercase tracking-wider text-muted">
+                      <th class="p-3.5 border-r border-hairline w-1/3">Pasangan Konsep</th>
+                      <th class="p-3.5">Penjelasan</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-hairline">
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Sinopsis dan resensi</td>
+                      <td class="p-3.5 text-secondary">Sinopsis adalah ringkasan isi. Resensi adalah ringkasan ditambah penilaian (Ainie & Pratiwi, 2024).</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Fakta dan opini</td>
+                      <td class="p-3.5 text-secondary">Identitas buku adalah fakta. Pernyataan “ceritanya menyentuh” adalah opini yang harus didukung alasan.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Tema dan amanat</td>
+                      <td class="p-3.5 text-secondary">Tema adalah gagasan pokok cerita. Amanat adalah pesan yang ingin disampaikan kepada pembaca (Nurgiyantoro, 2013).</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Unsur intrinsik dan penilaian</td>
+                      <td class="p-3.5 text-secondary">Unsur intrinsik menjadi dasar penilaian. Misalnya, penokohan yang kuat membuat cerita terasa hidup, sehingga dapat dijadikan kelebihan.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Denotasi dan konotasi</td>
+                      <td class="p-3.5 text-secondary">Pilihan kata dalam kutipan cerita sering bermakna kiasan; memahaminya membantu peresensi menafsirkan pesan dan gaya bahasa penulis (Chaer, 2009; Keraf, 2009).</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Objektif dan subjektif</td>
+                      <td class="p-3.5 text-secondary">Penilaian yang baik bersifat objektif: memuat kelebihan dan kekurangan, disertai alasan dan bukti dari cerita, serta disampaikan dengan santun.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- B.5 Denotasi dan Konotasi -->
+            <div>
+              <h3 class="font-display font-medium text-xl text-ink mb-3">5. Denotasi dan Konotasi dalam Karya Fiksi</h3>
+              <div class="overflow-x-auto border border-hairline">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-surface border-b border-hairline text-xs uppercase tracking-wider text-muted">
+                      <th class="p-3.5 border-r border-hairline w-1/5">Kata</th>
+                      <th class="p-3.5 border-r border-hairline w-1/3">Makna Denotasi</th>
+                      <th class="p-3.5">Makna Konotasi</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-hairline">
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Dompet</td>
+                      <td class="p-3.5 text-secondary border-r border-hairline">Tempat menyimpan uang.</td>
+                      <td class="p-3.5 text-accent font-medium">Lambang tanggung jawab ayah mencari nafkah dan berhemat demi keluarga.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Sepatu</td>
+                      <td class="p-3.5 text-secondary border-r border-hairline">Alas kaki.</td>
+                      <td class="p-3.5 text-accent font-medium">Lambang langkah, kerja keras, dan pengorbanan ibu yang sering tidak terlihat.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Tangan besi</td>
+                      <td class="p-3.5 text-secondary border-r border-hairline">Tangan yang terbuat dari besi.</td>
+                      <td class="p-3.5 text-accent font-medium">Pemimpin yang keras dan kejam.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Cahaya</td>
+                      <td class="p-3.5 text-secondary border-r border-hairline">Sinar yang menerangi.</td>
+                      <td class="p-3.5 text-accent font-medium">Harapan atau masa depan yang lebih baik.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- B.6 Ciri Resensi Baik vs Kesalahan Umum -->
+            <div>
+              <h3 class="font-display font-medium text-xl text-ink mb-3">6. Ciri Resensi yang Baik dan Kesalahan Umum</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 border border-hairline text-sm">
+                <div class="p-5 border-b md:border-b-0 md:border-r border-hairline bg-ground">
+                  <div class="text-xs font-bold uppercase tracking-widest text-accent mb-3">Ciri Resensi yang Baik</div>
+                  <ul class="space-y-2 text-ink list-disc pl-4">
+                    <li>Data buku lengkap dan akurat (Ainie & Pratiwi, 2024).</li>
+                    <li>Sinopsis singkat dan tidak membocorkan akhir.</li>
+                    <li>Penilaian seimbang dan beralasan.</li>
+                    <li>Bahasa komunikatif dan santun (Pohan, 2025).</li>
+                    <li>Ada rekomendasi yang jelas.</li>
+                  </ul>
+                </div>
+                <div class="p-5 bg-surface">
+                  <div class="text-xs font-bold uppercase tracking-widest text-muted mb-3">Kesalahan yang Sering Terjadi</div>
+                  <ul class="space-y-2 text-secondary list-disc pl-4">
+                    <li>Hanya menceritakan ulang isi buku.</li>
+                    <li>Hanya memuji atau hanya mencela.</li>
+                    <li>Opini tanpa alasan dan bukti.</li>
+                    <li>Menyinggung penulis secara pribadi.</li>
+                    <li>Ejaan dan kalimat tidak efektif.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- B.7 Kaidah Kebahasaan -->
+            <div class="border border-hairline bg-surface p-6">
+              <h3 class="font-display font-medium text-xl text-ink mb-3">7. Kaidah Kebahasaan Resensi</h3>
+              <ul class="space-y-2 text-sm sm:text-base text-ink list-disc pl-5">
+                <li><strong>Kalimat evaluatif</strong> untuk menilai, misalnya <em>menyentuh, kurang berkembang, layak dibaca</em>.</li>
+                <li><strong>Kalimat rekomendasi</strong>, misalnya <em>“Buku ini cocok dibaca oleh ...”</em> atau <em>“Saya merekomendasikan novel ini kepada ...”</em>.</li>
+                <li><strong>Kata penghubung</strong> untuk menyampaikan alasan dan pertentangan, seperti <em>karena, sehingga, namun, meskipun</em>.</li>
+                <li><strong>Kalimat efektif dan ejaan yang benar (PUEBI/EYD)</strong>, serta bahasa yang santun saat mengkritik.</li>
+              </ul>
+            </div>
+
+            <div class="pt-4 border-t border-hairline flex justify-between">
+              <button type="button" onclick="selectMateri('mat-a')" class="px-5 py-2.5 border border-hairline text-sm font-medium hover:border-ink">← Sebelumnya</button>
+              <button type="button" onclick="selectMateri('mat-c')" class="px-5 py-2.5 bg-action text-inversetext text-sm font-medium hover:bg-accent">Lanjut ke C. Pengetahuan Prosedural →</button>
+            </div>
+          </div>
+
+          <!-- ============================================================= -->
+          <!-- KONTEN MATERI C: PENGETAHUAN PROSEDURAL                       -->
+          <!-- ============================================================= -->
+          <div id="mat-c" class="materi-content hidden space-y-10">
+            <div class="border-b border-hairline pb-5">
+              <span class="text-xs font-semibold uppercase tracking-widest text-accent">BAGIAN C</span>
+              <h2 class="font-display font-medium text-2xl sm:text-3xl text-ink mt-1">Pengetahuan Prosedural</h2>
+            </div>
+
+            <!-- C.1 & C.2 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="border border-hairline p-6 bg-surface">
+                <h3 class="font-display font-medium text-lg text-ink mb-2">1. Langkah Awal Penulisan Resensi</h3>
+                <p class="text-sm text-secondary leading-relaxed">
+                  Sebelum menulis, pilihlah karya fiksi yang menarik minatmu dan bacalah dengan saksama. Catatlah poin-poin penting seperti judul, penulis, penerbit, tahun terbit, dan jumlah halaman. Saat membaca, perhatikan alur cerita, karakter tokoh, latar, gaya bahasa, serta pesan moral yang ingin disampaikan penulis. Identifikasi juga kelebihan dan kekurangan karya tersebut.
+                </p>
+              </div>
+              <div class="border border-hairline p-6 bg-surface">
+                <h3 class="font-display font-medium text-lg text-ink mb-2">2. Menyusun Draf Resensi</h3>
+                <p class="text-sm text-secondary leading-relaxed">
+                  Setelah data terkumpul, mulailah menyusun draf resensi. Awali dengan judul resensi yang provokatif dan menarik perhatian. Tuliskan identitas buku secara lengkap. Pada bagian pembuka, berikan gambaran umum tentang buku. Sajikan sinopsis singkat, ulas unsur intrinsik dan ekstrinsik, berikan penilaian objektif kelebihan dan kekurangan, lalu akhiri dengan rekomendasi.
+                </p>
+              </div>
+            </div>
+
+            <!-- C.3 Tahapan Terperinci -->
+            <div>
+              <h3 class="font-display font-medium text-xl text-ink mb-3">3. Tahapan Terperinci yang Harus Dikuasai</h3>
+              <ol class="border border-hairline divide-y divide-hairline text-sm sm:text-base">
+                <li class="p-4 flex gap-3"><span class="font-bold text-accent">1.</span><span><strong>Membaca cermat:</strong> Baca novel sambil mencatat tokoh, latar, peristiwa penting, dan kutipan menarik.</span></li>
+                <li class="p-4 flex gap-3"><span class="font-bold text-accent">2.</span><span><strong>Menulis identitas buku</strong> dengan lengkap dan benar.</span></li>
+                <li class="p-4 flex gap-3"><span class="font-bold text-accent">3.</span><span><strong>Menyusun sinopsis</strong> 1–2 paragraf dengan bahasa sendiri, tanpa membocorkan akhir cerita.</span></li>
+                <li class="p-4 flex gap-3"><span class="font-bold text-accent">4.</span><span><strong>Menganalisis unsur intrinsik</strong>, masing-masing dengan satu bukti dari cerita.</span></li>
+                <li class="p-4 flex gap-3"><span class="font-bold text-accent">5.</span><span><strong>Menentukan kelebihan dan kekurangan</strong>, masing-masing disertai alasan.</span></li>
+                <li class="p-4 flex gap-3"><span class="font-bold text-accent">6.</span><span><strong>Menulis penilaian dan rekomendasi</strong> untuk pembaca tertentu.</span></li>
+                <li class="p-4 flex gap-3"><span class="font-bold text-accent">7.</span><span><strong>Menyunting resensi:</strong> periksa ejaan (PUEBI/EYD), kalimat efektif, dan kelengkapan unsur.</span></li>
+              </ol>
+            </div>
+
+            <!-- C.4 Kerangka Kerja Singkat Menyusun Draf -->
+            <div>
+              <h3 class="font-display font-medium text-xl text-ink mb-3">4. Kerangka Kerja Singkat Menyusun Draf</h3>
+              <div class="overflow-x-auto border border-hairline">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-surface border-b border-hairline text-xs uppercase tracking-wider text-muted">
+                      <th class="p-3.5 border-r border-hairline w-1/4">Bagian</th>
+                      <th class="p-3.5">Pancingan Kalimat</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-hairline">
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Judul</td>
+                      <td class="p-3.5 text-secondary">Buat judul yang menarik, misalnya memuat pertanyaan atau ungkapan bermakna dari cerita.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Pembuka</td>
+                      <td class="p-3.5 text-ink italic">“Novel ini ditulis oleh ... dan bercerita tentang ...”</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Sinopsis</td>
+                      <td class="p-3.5 text-ink italic">“Cerita bermula ketika ... Konflik muncul saat ...”</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Unsur intrinsik</td>
+                      <td class="p-3.5 text-ink italic">“Tokoh ... digambarkan ... Hal ini terlihat pada kutipan ...”</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Kelebihan</td>
+                      <td class="p-3.5 text-ink italic">“Kelebihan buku ini adalah ... karena ...”</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Kekurangan</td>
+                      <td class="p-3.5 text-ink italic">“Di sisi lain, bagian ... terasa ... sehingga ...” <span class="not-italic text-muted">(sampaikan dengan santun)</span></td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Rekomendasi</td>
+                      <td class="p-3.5 text-ink italic">“Buku ini layak dibaca oleh ... karena ...”</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- C.5 Contoh Memperbaiki Penilaian -->
+            <div>
+              <h3 class="font-display font-medium text-xl text-ink mb-2">5. Contoh Memperbaiki Penilaian</h3>
+              <p class="text-sm text-secondary mb-3">Penilaian yang baik tidak berhenti pada kesan. Bandingkan contoh berikut:</p>
+              <div class="overflow-x-auto border border-hairline">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-surface border-b border-hairline text-xs uppercase tracking-wider text-muted">
+                      <th class="p-3.5 border-r border-hairline w-1/5">Aspek</th>
+                      <th class="p-3.5 border-r border-hairline w-1/3">Kurang Baik</th>
+                      <th class="p-3.5 text-accent">Lebih Baik</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-hairline">
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Kelebihan</td>
+                      <td class="p-3.5 text-muted border-r border-hairline">“Novelnya bagus sekali.”</td>
+                      <td class="p-3.5 text-ink">“Novel ini bagus karena judulnya bermakna kuat: dompet dan sepatu melambangkan pengorbanan orang tua sehari-hari.”</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Kekurangan</td>
+                      <td class="p-3.5 text-muted border-r border-hairline">“Ceritanya membosankan.”</td>
+                      <td class="p-3.5 text-ink">“Beberapa bagian terasa lambat sehingga konflik utama kurang terasa. Akan lebih baik jika bagian itu diringkas.”</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3.5 font-semibold text-ink border-r border-hairline">Rekomendasi</td>
+                      <td class="p-3.5 text-muted border-r border-hairline">“Bacalah buku ini.”</td>
+                      <td class="p-3.5 text-ink">“Novel ini cocok dibaca remaja dan keluarga yang menyukai cerita menyentuh tentang perjuangan orang tua.”</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- C.6 Menyampaikan Resensi -->
+            <div class="border border-hairline bg-surface p-6">
+              <h3 class="font-display font-medium text-lg text-ink mb-2">6. Menyampaikan Resensi</h3>
+              <p class="text-sm sm:text-base text-secondary leading-relaxed">
+                Hasil resensi dapat dipajang pada <strong>mading kelas</strong> sebagai rekomendasi bacaan bagi teman, lalu dipresentasikan secara lisan dengan percaya diri. Saat presentasi, sampaikan identitas buku, ringkasan singkat, penilaian beralasan, dan rekomendasi dengan suara jelas dan bahasa santun.
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-hairline flex justify-between">
+              <button type="button" onclick="selectMateri('mat-b')" class="px-5 py-2.5 border border-hairline text-sm font-medium hover:border-ink">← Sebelumnya</button>
+              <button type="button" onclick="selectMateri('mat-d')" class="px-5 py-2.5 bg-action text-inversetext text-sm font-medium hover:bg-accent">Lanjut ke D. Pengetahuan Metakognitif →</button>
+            </div>
+          </div>
+
+          <!-- ============================================================= -->
+          <!-- KONTEN MATERI D: PENGETAHUAN METAKOGNITIF                     -->
+          <!-- ============================================================= -->
+          <div id="mat-d" class="materi-content hidden space-y-8">
+            <div class="border-b border-hairline pb-5">
+              <span class="text-xs font-semibold uppercase tracking-widest text-accent">BAGIAN D</span>
+              <h2 class="font-display font-medium text-2xl sm:text-3xl text-ink mt-1">Pengetahuan Metakognitif</h2>
+              <p class="text-sm sm:text-base text-secondary mt-2">
+                Pengetahuan metakognitif membantu kamu menyadari cara belajarmu sendiri. Jawablah pertanyaan berikut secara jujur sebelum dan sesudah menulis resensi:
+              </p>
+            </div>
+
+            <!-- 4 Pertanyaan Refleksi -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="border border-hairline p-5 bg-surface">
+                <span class="text-xs font-bold text-accent">PERTANYAAN 01</span>
+                <p class="text-ink font-medium mt-1">Bagian resensi mana yang paling mudah dan paling sulit bagi saya? Mengapa?</p>
+              </div>
+              <div class="border border-hairline p-5 bg-surface">
+                <span class="text-xs font-bold text-accent">PERTANYAAN 02</span>
+                <p class="text-ink font-medium mt-1">Strategi membaca apa yang membantu saya memahami novel (mencatat, menandai, meringkas per bab)?</p>
+              </div>
+              <div class="border border-hairline p-5 bg-surface">
+                <span class="text-xs font-bold text-accent">PERTANYAAN 03</span>
+                <p class="text-ink font-medium mt-1">Apakah penilaian saya sudah punya alasan dan bukti, atau hanya perasaan?</p>
+              </div>
+              <div class="border border-hairline p-5 bg-surface">
+                <span class="text-xs font-bold text-accent">PERTANYAAN 04</span>
+                <p class="text-ink font-medium mt-1">Apa yang akan saya ubah jika menulis resensi lagi?</p>
+              </div>
+            </div>
+
+            <!-- Daftar Periksa Mandiri Interaktif -->
+            <div class="border border-ink bg-surface p-6">
+              <div class="flex items-center justify-between border-b border-hairline pb-4 mb-5">
+                <h3 class="font-display font-medium text-xl text-ink">Daftar Periksa Mandiri Sebelum Dikumpulkan</h3>
+                <span id="meta-check-count" class="font-display font-semibold text-lg text-accent">0 / 6 Selesai</span>
+              </div>
+              <div class="space-y-3">
+                <label class="flex items-center gap-3 p-3.5 bg-ground border border-hairline cursor-pointer hover:border-ink">
+                  <input type="checkbox" class="meta-checkbox w-4 h-4 accent-[#0e7490]" />
+                  <span class="text-sm sm:text-base text-ink">Identitas buku lengkap dan benar.</span>
+                </label>
+                <label class="flex items-center gap-3 p-3.5 bg-ground border border-hairline cursor-pointer hover:border-ink">
+                  <input type="checkbox" class="meta-checkbox w-4 h-4 accent-[#0e7490]" />
+                  <span class="text-sm sm:text-base text-ink">Sinopsis memakai bahasa sendiri dan tidak membocorkan akhir.</span>
+                </label>
+                <label class="flex items-center gap-3 p-3.5 bg-ground border border-hairline cursor-pointer hover:border-ink">
+                  <input type="checkbox" class="meta-checkbox w-4 h-4 accent-[#0e7490]" />
+                  <span class="text-sm sm:text-base text-ink">Setiap unsur intrinsik punya bukti dari cerita.</span>
+                </label>
+                <label class="flex items-center gap-3 p-3.5 bg-ground border border-hairline cursor-pointer hover:border-ink">
+                  <input type="checkbox" class="meta-checkbox w-4 h-4 accent-[#0e7490]" />
+                  <span class="text-sm sm:text-base text-ink">Kelebihan dan kekurangan disertai alasan.</span>
+                </label>
+                <label class="flex items-center gap-3 p-3.5 bg-ground border border-hairline cursor-pointer hover:border-ink">
+                  <input type="checkbox" class="meta-checkbox w-4 h-4 accent-[#0e7490]" />
+                  <span class="text-sm sm:text-base text-ink">Ada rekomendasi yang jelas.</span>
+                </label>
+                <label class="flex items-center gap-3 p-3.5 bg-ground border border-hairline cursor-pointer hover:border-ink">
+                  <input type="checkbox" class="meta-checkbox w-4 h-4 accent-[#0e7490]" />
+                  <span class="text-sm sm:text-base text-ink">Ejaan dan kalimat sudah disunting.</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-hairline flex justify-between">
+              <button type="button" onclick="selectMateri('mat-c')" class="px-5 py-2.5 border border-hairline text-sm font-medium hover:border-ink">← Sebelumnya</button>
+              <button type="button" onclick="selectMateri('mat-e')" class="px-5 py-2.5 bg-action text-inversetext text-sm font-medium hover:bg-accent">Lanjut ke E. Pedoman Penilaian →</button>
+            </div>
+          </div>
+
+          <!-- ============================================================= -->
+          <!-- KONTEN MATERI E: PEDOMAN PENILAIAN                            -->
+          <!-- ============================================================= -->
+          <div id="mat-e" class="materi-content hidden space-y-8">
+            <div class="border-b border-hairline pb-5">
+              <span class="text-xs font-semibold uppercase tracking-widest text-accent">BAGIAN E</span>
+              <h2 class="font-display font-medium text-2xl sm:text-3xl text-ink mt-1">Pedoman Penilaian Resensi</h2>
+              <p class="text-sm sm:text-base text-secondary mt-2">
+                Penilaian resensi mengacu pada dimensi profil lulusan <strong>Penalaran Kritis (DPL 3)</strong>, <strong>Kreativitas (DPL 4)</strong>, dan <strong>Komunikasi (DPL 8)</strong>.
+              </p>
+            </div>
+
+            <div class="overflow-x-auto border border-hairline">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="bg-surface border-b border-hairline text-xs uppercase tracking-wider text-muted">
+                    <th class="p-4 border-r border-hairline">Aspek yang Dinilai</th>
+                    <th class="p-4 border-r border-hairline text-center">Dimensi</th>
+                    <th class="p-4 border-r border-hairline text-accent">Skor 4</th>
+                    <th class="p-4 border-r border-hairline">Skor 3</th>
+                    <th class="p-4">Skor 1–2</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-hairline">
+                  <tr>
+                    <td class="p-4 font-medium text-ink border-r border-hairline">Kelengkapan struktur (identitas, sinopsis, unsur, penilaian, rekomendasi)</td>
+                    <td class="p-4 text-center font-semibold border-r border-hairline">DPL 3</td>
+                    <td class="p-4 text-ink border-r border-hairline bg-surface/40">Semua lengkap dan runtut</td>
+                    <td class="p-4 text-secondary border-r border-hairline">Satu bagian kurang</td>
+                    <td class="p-4 text-muted">Banyak bagian hilang</td>
+                  </tr>
+                  <tr>
+                    <td class="p-4 font-medium text-ink border-r border-hairline">Analisis unsur intrinsik dengan bukti</td>
+                    <td class="p-4 text-center font-semibold border-r border-hairline">DPL 3</td>
+                    <td class="p-4 text-ink border-r border-hairline bg-surface/40">Semua unsur bersama bukti</td>
+                    <td class="p-4 text-secondary border-r border-hairline">Sebagian punya bukti</td>
+                    <td class="p-4 text-muted">Tanpa bukti</td>
+                  </tr>
+                  <tr>
+                    <td class="p-4 font-medium text-ink border-r border-hairline">Kelebihan dan kekurangan beralasan, objektif</td>
+                    <td class="p-4 text-center font-semibold border-r border-hairline">DPL 3</td>
+                    <td class="p-4 text-ink border-r border-hairline bg-surface/40">Seimbang, beralasan kuat</td>
+                    <td class="p-4 text-secondary border-r border-hairline">Beralasan, kurang seimbang</td>
+                    <td class="p-4 text-muted">Berupa kesan saja</td>
+                  </tr>
+                  <tr>
+                    <td class="p-4 font-medium text-ink border-r border-hairline">Penyajian menarik dan pilihan kata</td>
+                    <td class="p-4 text-center font-semibold border-r border-hairline">DPL 4</td>
+                    <td class="p-4 text-ink border-r border-hairline bg-surface/40">Kreatif dan estetis</td>
+                    <td class="p-4 text-secondary border-r border-hairline">Cukup menarik</td>
+                    <td class="p-4 text-muted">Datar</td>
+                  </tr>
+                  <tr>
+                    <td class="p-4 font-medium text-ink border-r border-hairline">Bahasa jelas, santun, ejaan benar</td>
+                    <td class="p-4 text-center font-semibold border-r border-hairline">DPL 8</td>
+                    <td class="p-4 text-ink border-r border-hairline bg-surface/40">Hampir tanpa kesalahan</td>
+                    <td class="p-4 text-secondary border-r border-hairline">Beberapa kesalahan</td>
+                    <td class="p-4 text-muted">Banyak kesalahan</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="pt-4 border-t border-hairline flex justify-between">
+              <button type="button" onclick="selectMateri('mat-d')" class="px-5 py-2.5 border border-hairline text-sm font-medium hover:border-ink">← Sebelumnya</button>
+              <button type="button" onclick="selectMateri('mat-f')" class="px-5 py-2.5 bg-action text-inversetext text-sm font-medium hover:bg-accent">Lanjut ke F. Remedial & Pengayaan →</button>
+            </div>
+          </div>
+
+          <!-- ============================================================= -->
+          <!-- KONTEN MATERI F: REMEDIAL, PENGAYAAN & LATIHAN SINGKAT        -->
+          <!-- ============================================================= -->
+          <div id="mat-f" class="materi-content hidden space-y-10">
+            <div class="border-b border-hairline pb-5">
+              <span class="text-xs font-semibold uppercase tracking-widest text-accent">BAGIAN F</span>
+              <h2 class="font-display font-medium text-2xl sm:text-3xl text-ink mt-1">Remedial, Pengayaan & Latihan Singkat</h2>
+            </div>
+
+            <!-- Tabel Remedial vs Pengayaan -->
+            <div class="grid grid-cols-1 md:grid-cols-2 border border-hairline">
+              <div class="p-6 border-b md:border-b-0 md:border-r border-hairline bg-surface">
+                <h3 class="font-display font-medium text-lg text-ink mb-3">Materi Remedial (Belum Mencapai Tujuan)</h3>
+                <ul class="space-y-2 text-sm text-secondary list-disc pl-4">
+                  <li>Penjelasan ulang dengan contoh sederhana.</li>
+                  <li>Mengisi resensi terstruktur dengan kerangka berlubang.</li>
+                </ul>
+              </div>
+              <div class="p-6 bg-ground">
+                <h3 class="font-display font-medium text-lg text-accent mb-3">Materi Pengayaan (Sudah Mencapai Tujuan)</h3>
+                <ul class="space-y-2 text-sm text-ink list-disc pl-4">
+                  <li>Membandingkan dua resensi.</li>
+                  <li>Meresensi novel pilihan sendiri.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 5 Soal Latihan Singkat -->
+            <div>
+              <h3 class="font-display font-medium text-xl text-ink mb-4">Latihan Singkat</h3>
+              <div class="space-y-3 text-sm sm:text-base">
+                <div class="border border-hairline p-4 bg-surface">
+                  <p class="font-medium text-ink">1. Jelaskan perbedaan sinopsis dan resensi!</p>
+                  <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="mt-2 text-xs font-semibold text-accent hover:underline">Lihat Pembahasan ↓</button>
+                  <p class="hidden mt-2 pt-2 border-t border-hairline text-xs sm:text-sm text-secondary">Sinopsis hanya berisi ringkasan isi cerita tanpa membocorkan akhir, sedangkan resensi memuat ringkasan isi ditambah penilaian kelebihan dan kekurangan karya serta rekomendasi.</p>
+                </div>
+                <div class="border border-hairline p-4 bg-surface">
+                  <p class="font-medium text-ink">2. Tentukan mana yang fakta dan mana yang opini: (a) Novel ini diterbitkan oleh Grasindo. (b) Ceritanya sangat menyentuh hati.</p>
+                  <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="mt-2 text-xs font-semibold text-accent hover:underline">Lihat Pembahasan ↓</button>
+                  <p class="hidden mt-2 pt-2 border-t border-hairline text-xs sm:text-sm text-secondary">(a) <strong>Fakta</strong> karena dapat dibuktikan kebenarannya pada identitas buku; (b) <strong>Opini</strong> karena merupakan penilaian pribadi yang memerlukan alasan pendukung.</p>
+                </div>
+                <div class="border border-hairline p-4 bg-surface">
+                  <p class="font-medium text-ink">3. Sebutkan tiga manfaat resensi bagi pembaca dan penulis!</p>
+                  <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="mt-2 text-xs font-semibold text-accent hover:underline">Lihat Pembahasan ↓</button>
+                  <p class="hidden mt-2 pt-2 border-t border-hairline text-xs sm:text-sm text-secondary">(1) Membantu pembaca memilih karya sesuai minat; (2) Memberikan masukan konstruktif bagi penulis; (3) Menjadi sarana promosi karya bermutu.</p>
+                </div>
+                <div class="border border-hairline p-4 bg-surface">
+                  <p class="font-medium text-ink">4. Jelaskan perbedaan tema dan amanat, lalu berikan contohnya dari novel yang kamu baca!</p>
+                  <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="mt-2 text-xs font-semibold text-accent hover:underline">Lihat Pembahasan ↓</button>
+                  <p class="hidden mt-2 pt-2 border-t border-hairline text-xs sm:text-sm text-secondary">Tema adalah gagasan pokok cerita (contoh: pengorbanan orang tua demi pendidikan anak), sedangkan amanat adalah pesan moral bagi pembaca (contoh: anak sebaiknya menghargai kerja keras orang tua).</p>
+                </div>
+                <div class="border border-hairline p-4 bg-surface">
+                  <p class="font-medium text-ink">5. Tulislah satu kalimat kekurangan buku yang disampaikan dengan santun dan disertai alasan!</p>
+                  <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden')" class="mt-2 text-xs font-semibold text-accent hover:underline">Lihat Pembahasan ↓</button>
+                  <p class="hidden mt-2 pt-2 border-t border-hairline text-xs sm:text-sm text-secondary">Contoh: “Di sisi lain, alur pada beberapa bagian awal terasa berjalan lambat sehingga konflik utama kurang terasa; akan lebih baik jika bagian tersebut diringkas.”</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-hairline flex justify-between">
+              <button type="button" onclick="selectMateri('mat-e')" class="px-5 py-2.5 border border-hairline text-sm font-medium hover:border-ink">← Sebelumnya</button>
+              <button type="button" onclick="switchView('rangkuman')" class="px-5 py-2.5 bg-action text-inversetext text-sm font-medium hover:bg-accent">Buka Halaman Rangkuman →</button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: RANGKUMAN (SATU CANVAS YANG MERANGKUM SETIAP MATERI)        -->
+    <!-- =================================================================== -->
+    <section id="view-rangkuman" class="view-section hidden flex-1 flex flex-col">
+      <div class="max-w-container w-full mx-auto px-4 sm:px-6 border-x border-hairline flex-1 py-10 sm:py-14">
+        
+        <div class="mb-8">
+          <div class="text-xs font-semibold uppercase tracking-widest text-accent mb-2">INTISARI PEMBELAJARAN</div>
+          <h1 class="font-display font-medium text-3xl sm:text-4xl text-ink">Rangkuman Tiap Materi</h1>
+          <p class="text-sm sm:text-base text-secondary mt-1">Setiap bagian materi (A hingga F) disajikan dengan ringkasannya tersendiri.</p>
+        </div>
+
+        <!-- SATU CANVAS RANGKUMAN DENGAN RINGKASAN TERPISAH TIAP MATERI (A - F) -->
+        <div class="border border-ink bg-ground p-6 sm:p-10 space-y-6">
+          
+          <!-- Rangkuman Utama dari Dokumen -->
+          <div class="bg-surface border-l-4 border-accent p-5 sm:p-6">
+            <h2 class="font-display font-medium text-lg sm:text-xl text-ink mb-1.5">Rangkuman Umum</h2>
+            <p class="text-sm sm:text-base text-ink leading-relaxed">
+              <strong>Resensi</strong> adalah ulasan terhadap karya yang memuat <em>identitas buku, sinopsis, ulasan unsur intrinsik dan ekstrinsik, kelebihan dan kekurangan, serta rekomendasi</em>. Resensi yang baik bersifat <strong>objektif</strong>, dibuktikan dengan data dari cerita, dan ditulis dengan <strong>bahasa santun</strong>.
+            </p>
+          </div>
+
+          <!-- Ringkasan Terpisah A sampai F -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            
+            <!-- Ringkasan A -->
+            <div class="border border-hairline bg-ground p-5 flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-widest text-accent mb-1">Materi A</div>
+                <h3 class="font-display font-medium text-lg text-ink mb-2">Pengetahuan Faktual</h3>
+                <p class="text-sm text-secondary leading-relaxed">
+                  Mencakup istilah dasar resensi, <strong>7 unsur intrinsik</strong> (tema, tokoh & penokohan, alur, latar, sudut pandang, gaya bahasa, amanat), <strong>unsur ekstrinsik</strong> (latar belakang penulis, kondisi sosial-budaya, nilai cerita), <strong>7 bagian berurutan resensi</strong>, serta contoh ringkas novel <em>Dompet Ayah Sepatu Ibu</em> karya J.S. Khairen.
+                </p>
+              </div>
+            </div>
+
+            <!-- Ringkasan B -->
+            <div class="border border-hairline bg-ground p-5 flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-widest text-accent mb-1">Materi B</div>
+                <h3 class="font-display font-medium text-lg text-ink mb-2">Pengetahuan Konseptual</h3>
+                <p class="text-sm text-secondary leading-relaxed">
+                  Menjelaskan pengertian, tujuan, manfaat, dan struktur resensi serta hubungan antarkonsep: sinopsis vs resensi, fakta vs opini, tema vs amanat, unsur intrinsik vs penilaian, <strong>denotasi vs konotasi</strong>, penilaian objektif vs subjektif, ciri resensi baik vs kesalahan umum, dan kaidah kebahasaan (kalimat evaluatif, rekomendasi, konjungsi, PUEBI/EYD).
+                </p>
+              </div>
+            </div>
+
+            <!-- Ringkasan C -->
+            <div class="border border-hairline bg-ground p-5 flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-widest text-accent mb-1">Materi C</div>
+                <h3 class="font-display font-medium text-lg text-ink mb-2">Pengetahuan Prosedural</h3>
+                <p class="text-sm text-secondary leading-relaxed">
+                  Menguraikan langkah awal membaca cermat, penyusunan draf, <strong>7 tahapan terperinci</strong> penulisan hingga penyuntingan, kerangka pancingan kalimat tiap bagian, perbaikan penilaian yang beralasan dan santun, serta penyampaian resensi melalui mading kelas dan presentasi lisan.
+                </p>
+              </div>
+            </div>
+
+            <!-- Ringkasan D -->
+            <div class="border border-hairline bg-ground p-5 flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-widest text-accent mb-1">Materi D</div>
+                <h3 class="font-display font-medium text-lg text-ink mb-2">Pengetahuan Metakognitif</h3>
+                <p class="text-sm text-secondary leading-relaxed">
+                  Melatih kesadaran cara belajar siswa melalui 4 pertanyaan refleksi sebelum dan sesudah menulis resensi (bagian mudah/sulit, strategi membaca, dasar penilaian berbasis bukti, dan rencana perbaikan) serta <strong>6 butir daftar periksa mandiri</strong> sebelum karya dikumpulkan.
+                </p>
+              </div>
+            </div>
+
+            <!-- Ringkasan E -->
+            <div class="border border-hairline bg-ground p-5 flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-widest text-accent mb-1">Materi E</div>
+                <h3 class="font-display font-medium text-lg text-ink mb-2">Pedoman Penilaian Resensi</h3>
+                <p class="text-sm text-secondary leading-relaxed">
+                  Menetapkan kriteria penilaian (skor 1–4) berdasarkan dimensi profil lulusan <strong>Penalaran Kritis (DPL 3)</strong>, <strong>Kreativitas (DPL 4)</strong>, dan <strong>Komunikasi (DPL 8)</strong> pada aspek kelengkapan struktur, bukti unsur intrinsik, objektivitas kelebihan-kekurangan, penyajian/diksi, dan ketepatan bahasa/ejaan.
+                </p>
+              </div>
+            </div>
+
+            <!-- Ringkasan F -->
+            <div class="border border-hairline bg-ground p-5 flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-widest text-accent mb-1">Materi F</div>
+                <h3 class="font-display font-medium text-lg text-ink mb-2">Remedial dan Pengayaan</h3>
+                <p class="text-sm text-secondary leading-relaxed">
+                  Menyediakan tindak lanjut pembelajaran berupa <strong>remedial</strong> (penjelasan ulang dengan contoh sederhana dan kerangka berlubang) bagi yang belum mencapai tujuan, serta <strong>pengayaan</strong> (membandingkan dua resensi dan meresensi novel pilihan sendiri) bagi yang sudah tercapai, dilengkapi latihan singkat.
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 4: GLOSARIUM (TABEL GLOSARIUM LENGKAP DARI FILE)               -->
+    <!-- =================================================================== -->
+    <section id="view-glosarium" class="view-section hidden flex-1 flex flex-col">
+      <div class="max-w-container w-full mx-auto px-4 sm:px-6 border-x border-hairline flex-1 py-10 sm:py-14">
+        
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-widest text-accent mb-2">BAGIAN G • DIURUTKAN MENURUT ABJAD</div>
+            <h1 class="font-display font-medium text-3xl sm:text-4xl text-ink">Glosarium</h1>
+            <p class="text-sm text-secondary mt-1">Daftar 33 istilah penting yang digunakan dalam materi ajar ini.</p>
+          </div>
+          <div class="w-full sm:w-72">
+            <label for="glossary-filter" class="sr-only">Cari istilah glosarium</label>
+            <input type="text" id="glossary-filter" placeholder="Cari istilah..." class="w-full px-3.5 py-2.5 border border-ink bg-ground text-sm text-ink placeholder:text-muted focus:border-accent focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- TABEL GLOSARIUM SESUAI FILE ASLI -->
+        <div class="overflow-x-auto border border-ink bg-ground">
+          <table class="w-full text-left border-collapse text-sm sm:text-base">
+            <thead>
+              <tr class="bg-surface border-b border-ink text-xs uppercase tracking-wider text-ink">
+                <th class="p-3.5 border-r border-hairline w-14 text-center">No</th>
+                <th class="p-3.5 border-r border-hairline w-1/4">Istilah</th>
+                <th class="p-3.5">Pengertian</th>
+              </tr>
+            </thead>
+            <tbody id="glossary-table-body" class="divide-y divide-hairline">
+              <!-- Diisi otomatis oleh JavaScript sesuai 33 baris tabel dari file -->
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 5: DAFTAR PUSTAKA (BAGIAN H DARI FILE)                         -->
+    <!-- =================================================================== -->
+    <section id="view-pustaka" class="view-section hidden flex-1 flex flex-col">
+      <div class="max-w-container w-full mx-auto px-4 sm:px-6 border-x border-hairline flex-1 py-10 sm:py-14">
+        
+        <div class="mb-8">
+          <div class="text-xs font-semibold uppercase tracking-widest text-accent mb-2">BAGIAN H • REFERENSI ILMIAH</div>
+          <h1 class="font-display font-medium text-3xl sm:text-4xl text-ink">Daftar Pustaka</h1>
+        </div>
+
+        <div class="border border-ink bg-ground divide-y divide-hairline text-sm sm:text-base text-ink">
+          <div class="p-5 sm:px-6 leading-relaxed">
+            Ainie, L. Z., & Pratiwi, Y. (2024). Menggali kreativitas literasi: Ekspresi siswa kelas VII dalam teks tanggapan karya fiksi dan nonfiksi. <em>Journal of Language, Literature, and Arts</em>, 4(10), 1016–1026. <a href="https://doi.org/10.17977/um064v4i102024p1016-1026" target="_blank" rel="noopener noreferrer" class="text-accent underline break-all">https://doi.org/10.17977/um064v4i102024p1016-1026</a>
+          </div>
+          <div class="p-5 sm:px-6 leading-relaxed">
+            Chaer, A. (2009). <em>Pengantar semantik bahasa Indonesia</em>. Rineka Cipta.
+          </div>
+          <div class="p-5 sm:px-6 leading-relaxed">
+            Keraf, G. (2009). <em>Diksi dan gaya bahasa</em>. Gramedia Pustaka Utama.
+          </div>
+          <div class="p-5 sm:px-6 leading-relaxed">
+            Nurgiyantoro, B. (2013). <em>Teori pengkajian fiksi</em>. Gadjah Mada University Press.
+          </div>
+          <div class="p-5 sm:px-6 leading-relaxed">
+            Pohan, J. E. (2025). Peningkatan menulis resensi melalui model pembelajaran kooperatif tipe STAD kelas VIII SMP Negeri 24 Kota Medan. <em>PENTAS: Jurnal Ilmiah Pendidikan Bahasa dan Sastra Indonesia</em>, 11(2), 87–100.
+          </div>
+          <div class="p-5 sm:px-6 leading-relaxed">
+            Zikra, A. A., & Nucifera, P. (2025). Membongkar unsur intrinsik: Pendekatan struktural pada novel <em>Home Sweet Loan</em> Almira Bastari. <em>Diksatrasia: Jurnal Ilmiah Pendidikan Bahasa dan Sastra Indonesia</em>, 9(2), 394–398. <a href="https://doi.org/10.25157/diksatrasia.v9i2.19035" target="_blank" rel="noopener noreferrer" class="text-accent underline break-all">https://doi.org/10.25157/diksatrasia.v9i2.19035</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MINIMAL FOOTER                                                        -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-hairline bg-surface text-xs text-muted">
+    <div class="max-w-container mx-auto px-4 sm:px-6 border-x border-hairline py-4 flex flex-col sm:flex-row items-center justify-end gap-2">
+      <span>Disusun oleh Rizky Syawalizt Elham</span>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: NAVIGASI HALAMAN, 6 TOMBOL MATERI & TABEL GLOSARIUM       -->
+  <!-- ===================================================================== -->
+  <script>
+    // Helper fallback for Google Drive image URLs
+    function handleDriveImageError(imgEl) {
+      const fallback = imgEl.getAttribute('data-fallback');
+      if (fallback && imgEl.src !== fallback) {
+        imgEl.src = fallback;
+      } else {
+        imgEl.onerror = null;
+        imgEl.src = 'https://placehold.co/400x400/f7f6f6/201f20?text=Gambar+Materi';
+      }
+    }
+
+    // 1. Top Bar SPA Navigation Switcher (Beranda, Materi, Rangkuman, Glosarium, Daftar Pustaka)
+    function switchView(viewName) {
+      // Hide all view sections
+      document.querySelectorAll('.view-section').forEach(sec => {
+        sec.classList.add('hidden');
+      });
+
+      // Show selected view
+      const targetView = document.getElementById(`view-${viewName}`);
+      if (targetView) {
+        targetView.classList.remove('hidden');
+      }
+
+      // Update Desktop & Mobile Nav Active States
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isTarget = btn.getAttribute('data-nav') === viewName;
+        if (btn.closest('nav')) {
+          // Desktop nav button styling
+          if (isTarget) {
+            btn.classList.add('bg-action', 'text-inversetext');
+            btn.classList.remove('text-secondary', 'hover:text-ink', 'hover:bg-surface');
+          } else {
+            btn.classList.remove('bg-action', 'text-inversetext');
+            btn.classList.add('text-secondary', 'hover:text-ink', 'hover:bg-surface');
+          }
+        } else {
+          // Mobile drawer button styling
+          if (isTarget) {
+            btn.classList.add('bg-surface', 'text-ink', 'font-semibold');
+            btn.classList.remove('text-secondary');
+          } else {
+            btn.classList.remove('bg-surface', 'text-ink', 'font-semibold');
+            btn.classList.add('text-secondary');
+          }
+        }
+      });
+
+      // Close mobile drawer if open
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const toggleBtn = document.getElementById('mobile-menu-toggle');
+      if (!drawer.classList.contains('hidden')) {
+        drawer.classList.add('hidden');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        document.getElementById('icon-open').classList.remove('hidden');
+        document.getElementById('icon-close').classList.add('hidden');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Mobile Menu Toggle
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+    mobileMenuToggle.addEventListener('click', () => {
+      const expanded = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
+      mobileMenuToggle.setAttribute('aria-expanded', !expanded);
+      mobileNavDrawer.classList.toggle('hidden');
+      document.getElementById('icon-open').classList.toggle('hidden');
+      document.getElementById('icon-close').classList.toggle('hidden');
+    });
+
+    // 2. Materi 6-Button Canvas Switcher (A through F)
+    function selectMateri(materiId) {
+      // Hide all materi content panels
+      document.querySelectorAll('.materi-content').forEach(panel => {
+        panel.classList.add('hidden');
+      });
+
+      // Show selected materi content panel
+      const selectedPanel = document.getElementById(materiId);
+      if (selectedPanel) {
+        selectedPanel.classList.remove('hidden');
+      }
+
+      // Update 6 navigation buttons visual state
+      document.querySelectorAll('.materi-nav-btn').forEach(btn => {
+        const isSelected = btn.getAttribute('data-materi') === materiId;
+        const subLabel = btn.querySelector('span:first-child');
+        if (isSelected) {
+          btn.classList.add('border-ink', 'bg-action', 'text-inversetext');
+          btn.classList.remove('border-hairline', 'bg-surface', 'text-ink', 'hover:border-ink');
+          if (subLabel) {
+            subLabel.classList.remove('text-accent');
+            subLabel.classList.add('opacity-80');
+          }
+        } else {
+          btn.classList.remove('border-ink', 'bg-action', 'text-inversetext');
+          btn.classList.add('border-hairline', 'bg-surface', 'text-ink', 'hover:border-ink');
+          if (subLabel) {
+            subLabel.classList.add('text-accent');
+            subLabel.classList.remove('opacity-80');
+          }
+        }
+      });
+    }
+
+    // 3. Interactive Self-Checklist Counter in Materi D
+    const metaCheckboxes = document.querySelectorAll('.meta-checkbox');
+    const metaCheckCount = document.getElementById('meta-check-count');
+    metaCheckboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        const checked = Array.from(metaCheckboxes).filter(item => item.checked).length;
+        metaCheckCount.textContent = `${checked} / ${metaCheckboxes.length} Selesai`;
+      });
+    });
+
+    // 4. Complete 33-Item Glossary Table (Exact match from document Section G)
+    const glossaryItems = [
+      { no: 1, term: "Alur", def: "Rangkaian peristiwa dalam cerita yang disusun berurutan; dapat berupa alur maju, mundur, atau campuran." },
+      { no: 2, term: "Amanat", def: "Pesan moral yang ingin disampaikan pengarang kepada pembaca melalui cerita." },
+      { no: 3, term: "Denotasi", def: "Makna kata yang sebenarnya, sesuai dengan kamus, dan tidak mengandung makna tambahan." },
+      { no: 4, term: "Evaluasi", def: "Bagian resensi yang berisi penilaian terhadap kelebihan dan kekurangan karya, disertai alasan dan bukti." },
+      { no: 5, term: "Fakta", def: "Pernyataan yang dapat dibuktikan kebenarannya, misalnya judul, penulis, dan penerbit buku." },
+      { no: 6, term: "Fiksi", def: "Karya sastra berupa cerita rekaan hasil imajinasi pengarang, seperti novel dan cerpen." },
+      { no: 7, term: "Gaya bahasa", def: "Cara pengarang menggunakan bahasa dalam cerita, termasuk pilihan kata dan majas, untuk menciptakan kesan tertentu." },
+      { no: 8, term: "Identitas buku", def: "Keterangan pokok sebuah buku, meliputi judul, penulis, penerbit, tahun terbit, dan tebal buku." },
+      { no: 9, term: "Kalimat efektif", def: "Kalimat yang singkat, jelas, dan tepat sehingga maksudnya mudah dipahami pembaca." },
+      { no: 10, term: "Kalimat evaluatif", def: "Kalimat yang digunakan untuk menilai karya, misalnya menyentuh, kurang berkembang, atau layak dibaca." },
+      { no: 11, term: "Kalimat rekomendasi", def: "Kalimat yang berisi anjuran kepada pembaca tentang layak tidaknya sebuah karya dibaca." },
+      { no: 12, term: "Konotasi", def: "Makna kata yang telah mendapat tambahan nilai rasa atau kiasan di luar makna sebenarnya." },
+      { no: 13, term: "Latar", def: "Keterangan tentang tempat, waktu, dan suasana terjadinya peristiwa dalam cerita." },
+      { no: 14, term: "Mading", def: "Majalah dinding, yaitu papan untuk memajang karya tulis atau informasi agar dapat dibaca bersama." },
+      { no: 15, term: "Majas", def: "Gaya bahasa kiasan yang digunakan untuk memperindah atau mempertegas makna, misalnya perumpamaan dan personifikasi." },
+      { no: 16, term: "Metakognitif", def: "Kesadaran seseorang terhadap cara belajar dan cara berpikirnya sendiri." },
+      { no: 17, term: "Novel", def: "Karya fiksi berbentuk prosa yang panjang dan menceritakan kehidupan tokoh dengan alur yang kompleks." },
+      { no: 18, term: "Objektif", def: "Bersifat apa adanya berdasarkan data atau bukti, tidak dipengaruhi perasaan atau kepentingan pribadi." },
+      { no: 19, term: "Opini", def: "Pendapat atau penilaian pribadi yang belum tentu benar dan perlu didukung alasan." },
+      { no: 20, term: "Orientasi", def: "Bagian awal resensi yang memperkenalkan karya yang diulas, seperti gambaran umum buku atau penulisnya." },
+      { no: 21, term: "Pengayaan", def: "Kegiatan tambahan bagi peserta didik yang telah mencapai tujuan pembelajaran agar kemampuannya makin berkembang." },
+      { no: 22, term: "Peresensi", def: "Orang yang menulis resensi." },
+      { no: 23, term: "PUEBI/EYD", def: "Pedoman ejaan bahasa Indonesia: Pedoman Umum Ejaan Bahasa Indonesia (PUEBI), yang sebelumnya dikenal sebagai Ejaan yang Disempurnakan (EYD)." },
+      { no: 24, term: "Rekomendasi", def: "Saran dari peresensi tentang layak tidaknya sebuah karya dibaca dan siapa pembaca yang cocok." },
+      { no: 25, term: "Remedial", def: "Kegiatan pembelajaran ulang bagi peserta didik yang belum mencapai tujuan pembelajaran." },
+      { no: 26, term: "Resensi", def: "Ulasan atau penilaian terhadap suatu karya, memuat identitas, ringkasan isi, kelebihan, kekurangan, dan rekomendasi." },
+      { no: 27, term: "Sinopsis", def: "Ringkasan isi cerita yang disusun singkat dan padat tanpa membocorkan akhir cerita." },
+      { no: 28, term: "Subjektif", def: "Bersifat pribadi, berdasarkan perasaan atau pandangan sendiri." },
+      { no: 29, term: "Sudut pandang", def: "Posisi pengarang dalam menceritakan kisah, misalnya orang pertama atau orang ketiga." },
+      { no: 30, term: "Tema", def: "Gagasan pokok yang mendasari seluruh cerita." },
+      { no: 31, term: "Tokoh dan penokohan", def: "Tokoh adalah pelaku dalam cerita; penokohan adalah penggambaran watak atau sifat tokoh tersebut." },
+      { no: 32, term: "Unsur ekstrinsik", def: "Unsur dari luar karya yang memengaruhi cerita, seperti latar belakang pengarang, nilai budaya, dan kondisi masyarakat." },
+      { no: 33, term: "Unsur intrinsik", def: "Unsur pembangun cerita dari dalam karya, yaitu tema, tokoh, alur, latar, sudut pandang, gaya bahasa, dan amanat." }
+    ];
+
+    const glossaryTbody = document.getElementById('glossary-table-body');
+    const glossaryFilterInput = document.getElementById('glossary-filter');
+
+    function renderGlossaryTable(filterText = '') {
+      const q = filterText.trim().toLowerCase();
+      const filtered = glossaryItems.filter(item =>
+        item.term.toLowerCase().includes(q) || item.def.toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        glossaryTbody.innerHTML = `
+          <tr>
+            <td colspan="3" class="p-6 text-center text-secondary">Istilah tidak ditemukan.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      glossaryTbody.innerHTML = filtered.map(item => `
+        <tr class="hover:bg-surface/60">
+          <td class="p-3.5 text-center font-medium text-muted border-r border-hairline">${item.no}</td>
+          <td class="p-3.5 font-semibold text-ink border-r border-hairline">${item.term}</td>
+          <td class="p-3.5 text-secondary">${item.def}</td>
+        </tr>
+      `).join('');
+    }
+
+    glossaryFilterInput.addEventListener('input', (e) => {
+      renderGlossaryTable(e.target.value);
+    });
+
+    // Initial render
+    renderGlossaryTable();
+  </script>
+</body>
+</html>
